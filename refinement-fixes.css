@@ -28,3 +28,40 @@ body.mrw-v8 .government-backdrop{
 @media(max-width:760px){
  body.mrw-v8 .government-art img{object-fit:contain!important;object-position:right bottom!important}
 }
+
+
+/* Keep each number, heading and icon in a separate column on phones. */
+@media (max-width:520px){
+ body.mrw-v8 .principles>div{
+  display:grid;
+  grid-template-columns:24px minmax(0,1fr) 22px;
+  column-gap:12px;
+  row-gap:4px;
+  align-content:center;
+ }
+ body.mrw-v8 .principles>div>span{
+  position:static;
+  grid-column:1;
+  grid-row:1 / 3;
+  align-self:start;
+  line-height:1.96;
+ }
+ body.mrw-v8 .principles h3{
+  grid-column:2;
+  grid-row:1;
+  min-width:0;
+  margin:0;
+ }
+ body.mrw-v8 .principles p{
+  grid-column:2;
+  grid-row:2;
+  margin:0;
+ }
+ body.mrw-v8 .principles .icon{
+  position:static;
+  grid-column:3;
+  grid-row:1 / 3;
+  align-self:start;
+ }
+}
+

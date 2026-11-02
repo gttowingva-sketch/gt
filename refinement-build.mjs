@@ -3,6 +3,10 @@ import {createHash} from 'node:crypto';
 await import('./revision-build.mjs');
 let html=await fs.readFile('dist/index.html','utf8');
 if(!html.includes('fullwidth-v7-20260930'))throw Error('V7 baseline missing');
+// Preserve the prepared draft, then clear the visible enquiry fields.
+const draftAction='    link.click();link.remove();';
+if(html.split(draftAction).length!==2)throw Error('Expected one enquiry draft handler');
+html=html.replace(draftAction,draftAction+'\n    form.reset();');
 const baseline=html;
 await fs.writeFile('dist/v7-baseline.html',baseline);
 html=html.replace('class="mrw-v7"','class="mrw-v7 mrw-v8"');
@@ -67,8 +71,22 @@ const v11SupplyExtras={
  'ELECTRICAL':['Connectors','Relays & Switches','Power Distribution','Circuit Protection','Terminal Blocks'],
  'INDUSTRIAL':['Industrial Hoses','Abrasives & Cutting Tools','Material Handling','Maintenance Supplies','Shop Equipment']
 };
-const v11ClientScript='<script id="mrw-v11-supply-tags">document.addEventListener("DOMContentLoaded",()=>{const extras='+JSON.stringify(v11SupplyExtras)+';for(const h of document.querySelectorAll(".category-card h3")){const key=(h.textContent||"").trim().toUpperCase();if(!extras[key])continue;const card=h.closest(".category-card");const box=card?.querySelector(".product-tags");if(!box)continue;card.classList.add("supply-tuned-card");box.classList.add("supply-tags-v11");const existing=new Set([...box.children].map(e=>(e.textContent||"").trim()));for(const label of extras[key]){if(existing.has(label))continue;const li=document.createElement("li");li.textContent=label;box.appendChild(li);}}});<\/script>';
-html=html.replace('</body>',v11ClientScript+'</body>');
+// Emit the complete approved lists at build time, including in file previews.
+const escapeTag=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let supplyCardCount=0;
+html=html.replace(/<article\b[^>]*class="[^"]*\bcategory-card\b[^"]*"[^>]*>[\s\S]*?<\/article>/g,card=>{
+ const key=card.match(/<h3>([^<]+)<\/h3>/)?.[1].replaceAll('&amp;','&').trim().toUpperCase();
+ const extras=v11SupplyExtras[key];
+ if(!extras)throw Error(`Unexpected supply category: ${key}`);
+ const list=card.match(/<ul class="product-tags">([\s\S]*?)<\/ul>/);
+ if(!list)throw Error(`Missing product list: ${key}`);
+ const existing=new Set([...list[1].matchAll(/<li>([^<]+)<\/li>/g)].map(m=>m[1].replaceAll('&amp;','&')));
+ const added=extras.filter(label=>!existing.has(label)).map(label=>`<li>${escapeTag(label)}</li>`).join('');
+ supplyCardCount++;
+ return card.replace('class="category-card reveal"','class="category-card reveal supply-tuned-card"')
+  .replace(list[0],`<ul class="product-tags supply-tags-v11">${list[1]}${added}</ul>`);
+});
+if(supplyCardCount!==6)throw Error(`Expected six supply categories; got ${supplyCardCount}`);
 html=html.replaceAll('viewbox=','viewBox=');
 html=html.replaceAll('content="noindex,nofollow" name="robots"','content="index,follow" name="robots"');
 html=html.replaceAll('content="noindex, nofollow" name="robots"','content="index,follow" name="robots"');
