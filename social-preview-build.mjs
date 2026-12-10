@@ -72,3 +72,7 @@ await fs.writeFile(`dist/${imagePath}`, image);
 await fs.copyFile('favicon-target.png', 'dist' + iconPath);
 await fs.writeFile('dist/index.html', after);
 console.log('SOCIAL_PREVIEW_OK: approved 1200x630 PNG; Open Graph and Twitter metadata; existing page preserved.');
+
+// Public IndexNow ownership file for search engine change notifications.
+const indexNowKey = '63a0c9e77df8b72c4d55f473f5ed5a09';
+await fs.writeFile('dist/' + indexNowKey + '.txt', indexNowKey);
