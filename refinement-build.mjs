@@ -91,6 +91,7 @@ html=html.replaceAll('viewbox=','viewBox=');
 html=html.replaceAll('content="noindex,nofollow" name="robots"','content="index,follow" name="robots"');
 html=html.replaceAll('content="noindex, nofollow" name="robots"','content="index,follow" name="robots"');
 await fs.writeFile('dist/robots.txt','User-agent: *\nAllow: /\nSitemap: https://www.mr-wheels.com/sitemap.xml\n');
+await fs.writeFile('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.mr-wheels.com/</loc></url></urlset>\n');
 await fs.writeFile('dist/index.html',html);
 await fs.writeFile('dist/revision-status.json',JSON.stringify({revision:'refined-v8-20260930',baseline:'4c707c8b3f14890d20fffc29158ea362713de4c1',motionCards:cards,logos:brands.length,liveSiteChanged:false,sha256:createHash('sha256').update(html).digest('hex')},null,2));
 console.log('V8_HTML_READY: targeted revisions only; original content and interactions retained.');
