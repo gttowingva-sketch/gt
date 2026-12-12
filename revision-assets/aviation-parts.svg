@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 64" fill="#c7c7c7">
+  <title>Aviation parts</title>
+  <defs>
+    <path id="blade" d="M-1-6.4C4-9 6-13 5-17A17.7 17.7 0 0 0-2.5-17.5C.6-14 1.2-10-2.5-6Z"/>
+    <g id="wing">
+      <path d="M125 17h55l-7 7h-45a30 30 0 0 0-3-7Z"/>
+      <path d="M129 28h40l-7 7h-33a30 30 0 0 0 0-7Z"/>
+      <path d="M128 39h30l-7 7h-26a30 30 0 0 0 3-7Z"/>
+    </g>
+  </defs>
+  <use href="#wing"/>
+  <use href="#wing" transform="translate(200 0) scale(-1 1)"/>
+  <g transform="translate(100 32)">
+    <circle r="22" fill="none" stroke="#c7c7c7" stroke-width="4"/>
+    <circle r="4.5"/>
+    <use href="#blade"/>
+    <use href="#blade" transform="rotate(36)"/>
+    <use href="#blade" transform="rotate(72)"/>
+    <use href="#blade" transform="rotate(108)"/>
+    <use href="#blade" transform="rotate(144)"/>
+    <use href="#blade" transform="rotate(180)"/>
+    <use href="#blade" transform="rotate(216)"/>
+    <use href="#blade" transform="rotate(252)"/>
+    <use href="#blade" transform="rotate(288)"/>
+    <use href="#blade" transform="rotate(324)"/>
+  </g>
+</svg>

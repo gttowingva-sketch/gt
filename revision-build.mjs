@@ -36,11 +36,17 @@ const brands=[
  ['denso','Denso','Denso logo.svg'],
  ['cummins','Cummins','Cummins logo.svg'],
  ['lockheed-martin','Lockheed Martin','Lockheed Martin logo (2011–2022).svg'],
- ['boeing','Boeing','Boeing full logo.svg'],
+ ['aviation-parts','Aviation parts',null],
  ['rolls-royce','Rolls-Royce','Rolls-Royce Group logo.svg'],
  ['general-dynamics','General Dynamics','General Dynamics logo.svg']
 ];
 for(const [id,name,file] of brands){
+ if(file===null){
+  const localAsset=`${id}.svg`;
+  await fs.copyFile(`revision-assets/${localAsset}`,`${output}/assets/${localAsset}`);
+  manifest.push({name:localAsset,source:'Original MR.WHEELS artwork'});
+  continue;
+ }
  const urls=[commons(file),`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replaceAll(' ','_'))}`];
  if(id==='rolls-royce')urls.unshift('https://www.rolls-royce.com/~/media/Images/R/Rolls-Royce/logo/rebrand-svg-logo.svg');
  await asset(`${id}.svg`,urls,true);
@@ -72,7 +78,7 @@ html=html.replace(/(<section\b[^>]*id="about"[^>]*>[\s\S]*?<\/section>)/,`$1\n${
 const visual='<figure class="about-visual"><img src="assets/about-soldier.avif" width="706" height="299" loading="lazy" decoding="async" alt="Illustrative soldier facing a sunset: quality, accountability, global impact and mission readiness"></figure>';
 html=html.replace(/(<div class="about-brand-line")/,`${visual}\n$1`);
 const logoItems=brands.map(([id,name])=>`<div class="network-logo" data-brand="${id}" title="${name}"><img src="assets/${id}.svg" alt="${name}" loading="lazy" decoding="async"></div>`).join('');
-const network=`<section class="manufacturer-network" id="manufacturer-network" aria-labelledby="network-title"><img class="network-world" src="assets/network-world.svg" alt="" aria-hidden="true"><div class="network-content"><div class="network-copy"><p class="eyebrow"><span></span>MANUFACTURER &amp; SOURCING NETWORK</p><h2 id="network-title">Stronger together.</h2><p>Representative manufacturers across the markets and product families we source.</p></div><div class="network-logos" aria-label="Manufacturer logos">${logoItems}</div><a class="button button-outline network-cta" href="#contact" data-inquiry="Supplier partnership">PARTNER WITH US <span aria-hidden="true">↗</span></a></div><p class="network-legal">Manufacturer trademarks belong to their respective owners. Shown for sourcing context only, not as endorsements or formal partnerships. Availability and authorization vary by requirement.</p></section>`;
+const network=`<section class="manufacturer-network" id="manufacturer-network" aria-labelledby="network-title"><img class="network-world" src="assets/network-world.svg" alt="" aria-hidden="true"><div class="network-content"><div class="network-copy"><p class="eyebrow"><span></span>MANUFACTURER &amp; SOURCING NETWORK</p><h2 id="network-title">Stronger together.</h2><p>Representative manufacturers across the markets and product families we source.</p></div><div class="network-logos" aria-label="Manufacturers and sourcing categories">${logoItems}</div><a class="button button-outline network-cta" href="#contact" data-inquiry="Supplier partnership">PARTNER WITH US <span aria-hidden="true">↗</span></a></div><p class="network-legal">Manufacturer trademarks belong to their respective owners. Shown for sourcing context only, not as endorsements or formal partnerships. Availability and authorization vary by requirement.</p></section>`;
 html=html.replace(/(<section\b[^>]*id="suppliers"[^>]*>[\s\S]*?<\/section>)/,`$1\n${network}`);
 html=html.replace('<body>','<body class="mrw-v7">').replace('content="index,follow" name="robots"','content="noindex,nofollow" name="robots"');
 html=html.replace('</head>',`<style id="mrw-v7-layout">${await fs.readFile('revision.css','utf8')}</style><meta name="mrwheels-build" content="fullwidth-v7-20260930"></head>`);

@@ -49,7 +49,7 @@ try{
  await fs.copyFile('revision-assets/inspection-original.webp','dist/assets/inspection-original.webp');
  html=html.replace(/<img\b[^>]*alt="Inspection and production[^"]*"[^>]*>/,t=>t.replace(/\bsrc="[^"]*"/,'src="assets/inspection-original.webp"'));
 }catch(_){}
-const brands=['caterpillar','bosch','zf','timken','denso','cummins','lockheed-martin','boeing','rolls-royce','general-dynamics'];
+const brands=['caterpillar','bosch','zf','timken','denso','cummins','lockheed-martin','rolls-royce','general-dynamics'];
 for(const brand of brands){const name=`${brand}-optical.png`;await fs.copyFile(`revision-assets/${name}`,`dist/assets/${name}`);html=html.replaceAll(`src="assets/${brand}.svg"`,`src="assets/${name}"`);}
 await fs.copyFile('revision-assets/warehouse-scene.webp','dist/assets/warehouse-scene.webp');
 await fs.copyFile('revision-assets/about-aerial-v10.jpg','dist/assets/about-aerial-v10.jpg');
