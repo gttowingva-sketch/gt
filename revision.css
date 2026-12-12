@@ -61,6 +61,9 @@ body.mrw-v7 .network-copy h2{font-size:clamp(28px,2.05vw,38px);line-height:1.05;
 body.mrw-v7 .network-copy>p:last-child{font-size:12px;margin-top:12px;max-width:320px;line-height:1.65}
 body.mrw-v7 .network-logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 24px;align-items:center;justify-items:center;min-width:0;padding-block:6px}
 body.mrw-v7 .network-logo{display:flex;align-items:center;justify-content:center;width:100%;height:48px;min-width:0}
+body.mrw-v7 .network-logo[data-brand="detroit"]{container-type:inline-size}
+body.mrw-v7 .network-name{font-family:var(--display);font-size:14px;font-size:min(17cqi,26px);line-height:1;font-weight:900;letter-spacing:.035em;text-transform:uppercase;color:#c7c7c7;opacity:.93;transition:opacity .2s}
+body.mrw-v7 .network-logo:hover .network-name{opacity:1}
 body.mrw-v7 .network-logo img{display:block;max-width:100%;width:auto;max-height:40px;height:auto;object-fit:contain;filter:grayscale(1) brightness(0) invert(.82);opacity:.88;transition:opacity .2s}
 body.mrw-v7 .network-logo:hover img{opacity:1}
 body.mrw-v7 .network-logo[data-brand='rolls-royce'] img{max-height:51px;filter:grayscale(1) brightness(1.4);background:transparent}
