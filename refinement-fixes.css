@@ -111,3 +111,38 @@ body.mrw-v8 .footer-service-emblems img{
   margin:0;
  }
 }
+
+/* Approved brand treatment, shared by the header and footer. */
+body.mrw-v8 .site-header .brand .compass,
+body.mrw-v8 .footer-brand .compass{
+ color:#e86b13;
+ opacity:1;
+}
+body.mrw-v8 .site-header .brand .compass g,
+body.mrw-v8 .footer-brand .compass g{stroke-width:1.6}
+body.mrw-v8 .site-header .brand-lockup>span,
+body.mrw-v8 .footer-brand .brand-lockup>span{
+ display:block;
+ width:100%;
+ text-align:center;
+ color:#d9dfe3;
+ letter-spacing:.10em;
+}
+body.mrw-v8 .site-header .brand-lockup>span{font-size:10px}
+body.mrw-v8 .footer-brand .brand-lockup>span{font-size:11px}
+body.mrw-v8 .site-header .brand-lockup b,
+body.mrw-v8 .footer-brand .brand-lockup b{color:#e86b13}
+@media (max-width:1250px){
+ body.mrw-v8 .site-header .brand-lockup>span{font-size:8.5px}
+}
+@media (max-width:1080px){
+ body.mrw-v8 .site-header .brand-lockup>span{font-size:8.9px}
+}
+@media (max-width:760px){
+ body.mrw-v8 .site-header .brand-lockup>span{font-size:7.5px}
+ body.mrw-v8 .footer-brand .brand-lockup>span{font-size:9.7px}
+}
+@media (max-width:380px){
+ body.mrw-v8 .site-header .brand-lockup>span{font-size:6.2px}
+ body.mrw-v8 .footer-brand .brand-lockup>span{font-size:8px}
+}
