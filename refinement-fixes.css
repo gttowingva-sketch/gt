@@ -30,8 +30,8 @@ body.mrw-v8 .government-backdrop{
 }
 
 
-/* Keep each number, heading and icon in a separate column on phones. */
-@media (max-width:520px){
+/* Keep numbers, text and icons separated whenever the cards are stacked. */
+@media (max-width:520px), (760px < width <= 1250px){
  body.mrw-v8 .principles>div{
   display:grid;
   grid-template-columns:24px minmax(0,1fr) 22px;
