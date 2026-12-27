@@ -165,6 +165,16 @@ const footerEmblems = '<ul class="footer-service-emblems" role="list" aria-label
  `<li data-service="${key}"><img src="assets/service-logos/${file}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async"></li>`
 ).join('') + '</ul>';
 html = html.replace(footerGlobalPattern, footerEmblems);
+
+// Keep the footer to two visual groups: brand with one promise line, then emblems.
+const footerBrandPattern = /(<div class="footer-brand-band">\s*)(<a\b[^>]*>[\s\S]*?<\/a>)\s*<div class="footer-promise">[\s\S]*?<\/div>/g;
+if ([...html.matchAll(footerBrandPattern)].length !== 1) {
+ throw Error('Expected exactly one footer brand and promise block.');
+}
+html = html.replace(footerBrandPattern, (_all, open, brand) =>
+ `${open}<div class="footer-brand-stack">${brand}<p class="footer-tagline"><span>DEPENDABLE SUPPLY.</span> <span>A MORE CAPABLE TOMORROW.</span></p></div>`
+);
+
 await fs.mkdir('dist/assets/service-logos', {recursive:true});
 for (const {file} of footerServices) {
  await fs.copyFile(`revision-assets/service-logos/${file}`, `dist/assets/service-logos/${file}`);

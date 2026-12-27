@@ -67,10 +67,33 @@ body.mrw-v8 .government-backdrop{
 
 /* Approved service emblems: four columns and two rows in the final footer space. */
 body.mrw-v8 .footer-brand-band{
- grid-template-columns:minmax(0,1.2fr) minmax(0,.7fr) minmax(0,1.2fr);
- gap:clamp(12px,1.1vw,16px);
- padding-block:28px;
+ grid-template-columns:minmax(0,509px) minmax(0,480px);
+ justify-content:center;
+ gap:clamp(32px,3vw,44px);
+ padding-block:32px;
 }
+body.mrw-v8 .footer-brand-stack{
+ min-width:0;
+ width:100%;
+ max-width:509px;
+ padding-right:24px;
+ border-right:1px solid var(--line);
+ container-type:inline-size;
+ justify-self:center;
+}
+body.mrw-v8 .footer-tagline{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:flex-end;
+ column-gap:.45em;
+ margin:10px 0 0;
+ font-size:min(2.68cqi,13px);
+ line-height:1.7;
+ letter-spacing:.08em;
+ font-weight:500;
+ color:#aabac6;
+}
+body.mrw-v8 .footer-tagline span{white-space:nowrap}
 body.mrw-v8 .footer-service-emblems{
  display:grid;
  grid-template-columns:repeat(4,minmax(0,1fr));
@@ -107,11 +130,6 @@ body.mrw-v8 .footer-service-emblems img{
  filter:brightness(0) invert(1);
  opacity:.82;
 }
-/* Give the emblems enough room when the footer's three columns get narrow. */
-@media (760px < width <= 1000px){
- body.mrw-v8 .footer-brand-band{grid-template-columns:minmax(410px,1.2fr) minmax(0,1fr)}
- body.mrw-v8 .footer-service-emblems{grid-column:1 / -1}
-}
 @media (max-width:760px){
  body.mrw-v8 .footer-brand-band{grid-template-columns:minmax(0,1fr);row-gap:28px}
  body.mrw-v8 .footer-service-emblems{
@@ -137,7 +155,7 @@ body.mrw-v8 .footer-brand .compass :is(circle,path){
  stroke-width:1.3px;
  vector-effect:non-scaling-stroke;
 }
-/* Footer proportions follow the approved three-column reference. */
+/* Keep the approved brand proportions in the simplified two-column footer. */
 body.mrw-v8 .footer-brand{width:100%;max-width:484px;gap:2.89%}
 body.mrw-v8 .footer-brand .compass{
  flex:0 0 20.66%;
@@ -153,10 +171,6 @@ body.mrw-v8 .footer-brand .brand-lockup{
  container-type:inline-size;
 }
 body.mrw-v8 .footer-brand .brand-lockup>img{width:100%}
-body.mrw-v8 .footer-promise{min-width:0;container-type:inline-size;padding-left:clamp(20px,2.12vw,28px)}
-body.mrw-v8 .footer-promise p{font-size:min(4.6cqi,11px)}
-body.mrw-v8 .footer-promise strong{font-size:min(5.4cqi,13px)}
-body.mrw-v8 .footer-promise>i{width:42px;margin:20px 0}
 body.mrw-v8 .site-header .brand-lockup>span,
 body.mrw-v8 .footer-brand .brand-lockup>span{
  display:block;
@@ -175,23 +189,18 @@ body.mrw-v8 .footer-brand .brand-lockup b{color:#e86b13}
 @media (max-width:1080px){
  body.mrw-v8 .site-header .brand-lockup>span{font-size:8.9px}
 }
-@media (max-width:1000px){
- body.mrw-v8 .footer-brand .compass{flex-basis:84px;width:84px;height:84px}
- body.mrw-v8 .footer-brand{max-width:406px;gap:12px}
- body.mrw-v8 .footer-brand .brand-lockup{width:310px;max-width:310px}
- body.mrw-v8 .footer-promise p{font-size:9px}
- body.mrw-v8 .footer-promise strong{font-size:11px}
-}
 @media (max-width:760px){
  body.mrw-v8 .footer-brand .compass{flex-basis:60px;width:60px;height:60px}
  body.mrw-v8 .footer-brand{max-width:337px;gap:7px}
+ body.mrw-v8 .footer-brand-stack{max-width:337px;padding-right:0;border-right:0}
+ body.mrw-v8 .footer-tagline{justify-content:center;row-gap:3px;font-size:11px;letter-spacing:.06em}
  body.mrw-v8 .footer-brand .brand-lockup{width:270px;max-width:270px}
- body.mrw-v8 .footer-promise{padding-left:0}
  body.mrw-v8 .site-header .brand-lockup>span{font-size:7.5px}
 }
 @media (max-width:380px){
  body.mrw-v8 .footer-brand .compass{flex-basis:48px;width:48px;height:48px}
  body.mrw-v8 .footer-brand{max-width:276px}
+ body.mrw-v8 .footer-brand-stack{max-width:276px}
  body.mrw-v8 .footer-brand .brand-lockup{width:221px;max-width:221px}
  body.mrw-v8 .site-header .brand-lockup>span{font-size:6.2px}
 }
