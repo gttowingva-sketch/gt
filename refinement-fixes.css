@@ -66,6 +66,10 @@ body.mrw-v8 .government-backdrop{
 }
 
 /* Approved service emblems: four columns and two rows in the final footer space. */
+body.mrw-v8 .footer-brand-band{
+ grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr) minmax(0,1fr);
+ gap:32px;
+}
 body.mrw-v8 .footer-service-emblems{
  display:grid;
  grid-template-columns:repeat(4,minmax(0,1fr));
@@ -73,9 +77,11 @@ body.mrw-v8 .footer-service-emblems{
  align-items:center;
  justify-items:center;
  width:100%;
- max-width:360px;
+ max-width:400px;
  min-width:0;
- margin:0 0 0 auto;
+ margin:0;
+ justify-self:center;
+ align-self:center;
  padding:0;
  list-style:none;
 }
@@ -84,7 +90,7 @@ body.mrw-v8 .footer-service-emblems>li{
  align-items:center;
  justify-content:center;
  width:100%;
- height:56px;
+ height:64px;
  min-width:0;
  margin:0;
  padding:0;
@@ -94,20 +100,21 @@ body.mrw-v8 .footer-service-emblems img{
  width:auto;
  height:auto;
  max-width:100%;
- max-height:50px;
+ max-height:58px;
  object-fit:contain;
  filter:brightness(0) invert(1);
  opacity:.82;
 }
 /* Give the emblems enough room when the footer's three columns get narrow. */
-@media (760px < width <= 1100px){
- body.mrw-v8 .footer-brand-band{grid-template-columns:1.2fr 1fr}
+@media (760px < width <= 1250px){
+ body.mrw-v8 .footer-brand-band{grid-template-columns:minmax(410px,1.2fr) minmax(0,1fr)}
  body.mrw-v8 .footer-service-emblems{grid-column:1 / -1}
 }
 @media (max-width:760px){
+ body.mrw-v8 .footer-brand-band{grid-template-columns:minmax(0,1fr)}
  body.mrw-v8 .footer-service-emblems{
   grid-column:1;
-  justify-self:start;
+  justify-self:center;
   margin:0;
  }
 }
@@ -117,9 +124,15 @@ body.mrw-v8 .site-header .brand .compass,
 body.mrw-v8 .footer-brand .compass{
  color:#e86b13;
  opacity:1;
+ shape-rendering:geometricPrecision;
 }
-body.mrw-v8 .site-header .brand .compass g,
-body.mrw-v8 .footer-brand .compass g{stroke-width:1.6}
+/* Keep each vector line at a legible screen width at every logo size. */
+body.mrw-v8 .site-header .brand .compass :is(circle,path),
+body.mrw-v8 .footer-brand .compass :is(circle,path){
+ stroke-width:1.3px;
+ vector-effect:non-scaling-stroke;
+}
+body.mrw-v8 .footer-brand .compass{width:84px;height:84px}
 body.mrw-v8 .site-header .brand-lockup>span,
 body.mrw-v8 .footer-brand .brand-lockup>span{
  display:block;
@@ -139,14 +152,17 @@ body.mrw-v8 .footer-brand .brand-lockup b{color:#e86b13}
  body.mrw-v8 .site-header .brand-lockup>span{font-size:8.9px}
 }
 @media (max-width:760px){
+ body.mrw-v8 .footer-brand .compass{width:60px;height:60px}
  body.mrw-v8 .site-header .brand-lockup>span{font-size:7.5px}
  body.mrw-v8 .footer-brand .brand-lockup>span{font-size:9.7px}
 }
 @media (max-width:380px){
+ body.mrw-v8 .footer-brand .compass{width:48px;height:48px}
  body.mrw-v8 .site-header .brand-lockup>span{font-size:6.2px}
  body.mrw-v8 .footer-brand .brand-lockup>span{font-size:8px}
 }
 
 /* Let all ten manufacturer logos fill each row without legacy empty cells. */
 body.mrw-v8 #manufacturer-network .network-logo{grid-column:auto}
+
 
