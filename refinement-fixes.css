@@ -67,18 +67,20 @@ body.mrw-v8 .government-backdrop{
 
 /* Approved service emblems: four columns and two rows in the final footer space. */
 body.mrw-v8 .footer-brand-band{
- grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr) minmax(0,1fr);
- gap:32px;
+ grid-template-columns:minmax(0,1.2fr) minmax(0,.7fr) minmax(0,1.2fr);
+ gap:clamp(12px,1.1vw,16px);
+ padding-block:28px;
 }
 body.mrw-v8 .footer-service-emblems{
  display:grid;
  grid-template-columns:repeat(4,minmax(0,1fr));
- gap:16px 14px;
+ gap:clamp(16px,1.37vw,18px) clamp(12px,1.29vw,17px);
  align-items:center;
  justify-items:center;
  width:100%;
- max-width:400px;
+ max-width:480px;
  min-width:0;
+ container-type:inline-size;
  margin:0;
  justify-self:center;
  align-self:center;
@@ -90,7 +92,7 @@ body.mrw-v8 .footer-service-emblems>li{
  align-items:center;
  justify-content:center;
  width:100%;
- height:64px;
+ height:min(15.84cqi,76px);
  min-width:0;
  margin:0;
  padding:0;
@@ -100,23 +102,26 @@ body.mrw-v8 .footer-service-emblems img{
  width:auto;
  height:auto;
  max-width:100%;
- max-height:58px;
+ max-height:min(14.59cqi,70px);
  object-fit:contain;
  filter:brightness(0) invert(1);
  opacity:.82;
 }
 /* Give the emblems enough room when the footer's three columns get narrow. */
-@media (760px < width <= 1250px){
+@media (760px < width <= 1000px){
  body.mrw-v8 .footer-brand-band{grid-template-columns:minmax(410px,1.2fr) minmax(0,1fr)}
  body.mrw-v8 .footer-service-emblems{grid-column:1 / -1}
 }
 @media (max-width:760px){
- body.mrw-v8 .footer-brand-band{grid-template-columns:minmax(0,1fr)}
+ body.mrw-v8 .footer-brand-band{grid-template-columns:minmax(0,1fr);row-gap:28px}
  body.mrw-v8 .footer-service-emblems{
   grid-column:1;
   justify-self:center;
   margin:0;
+  max-width:400px;
  }
+ body.mrw-v8 .footer-service-emblems>li{height:64px}
+ body.mrw-v8 .footer-service-emblems img{max-height:58px}
 }
 
 /* Approved brand treatment, shared by the header and footer. */
@@ -132,7 +137,26 @@ body.mrw-v8 .footer-brand .compass :is(circle,path){
  stroke-width:1.3px;
  vector-effect:non-scaling-stroke;
 }
-body.mrw-v8 .footer-brand .compass{width:84px;height:84px}
+/* Footer proportions follow the approved three-column reference. */
+body.mrw-v8 .footer-brand{width:100%;max-width:484px;gap:2.89%}
+body.mrw-v8 .footer-brand .compass{
+ flex:0 0 20.66%;
+ width:20.66%;
+ height:auto;
+ aspect-ratio:1;
+}
+body.mrw-v8 .footer-brand .brand-lockup{
+ flex:1 1 auto;
+ min-width:0;
+ width:370px;
+ max-width:370px;
+ container-type:inline-size;
+}
+body.mrw-v8 .footer-brand .brand-lockup>img{width:100%}
+body.mrw-v8 .footer-promise{min-width:0;container-type:inline-size;padding-left:clamp(20px,2.12vw,28px)}
+body.mrw-v8 .footer-promise p{font-size:min(4.6cqi,11px)}
+body.mrw-v8 .footer-promise strong{font-size:min(5.4cqi,13px)}
+body.mrw-v8 .footer-promise>i{width:42px;margin:20px 0}
 body.mrw-v8 .site-header .brand-lockup>span,
 body.mrw-v8 .footer-brand .brand-lockup>span{
  display:block;
@@ -142,7 +166,7 @@ body.mrw-v8 .footer-brand .brand-lockup>span{
  letter-spacing:.10em;
 }
 body.mrw-v8 .site-header .brand-lockup>span{font-size:10px}
-body.mrw-v8 .footer-brand .brand-lockup>span{font-size:11px}
+body.mrw-v8 .footer-brand .brand-lockup>span{font-size:min(3.52cqi,13px)}
 body.mrw-v8 .site-header .brand-lockup b,
 body.mrw-v8 .footer-brand .brand-lockup b{color:#e86b13}
 @media (max-width:1250px){
@@ -151,18 +175,29 @@ body.mrw-v8 .footer-brand .brand-lockup b{color:#e86b13}
 @media (max-width:1080px){
  body.mrw-v8 .site-header .brand-lockup>span{font-size:8.9px}
 }
+@media (max-width:1000px){
+ body.mrw-v8 .footer-brand .compass{flex-basis:84px;width:84px;height:84px}
+ body.mrw-v8 .footer-brand{max-width:406px;gap:12px}
+ body.mrw-v8 .footer-brand .brand-lockup{width:310px;max-width:310px}
+ body.mrw-v8 .footer-promise p{font-size:9px}
+ body.mrw-v8 .footer-promise strong{font-size:11px}
+}
 @media (max-width:760px){
- body.mrw-v8 .footer-brand .compass{width:60px;height:60px}
+ body.mrw-v8 .footer-brand .compass{flex-basis:60px;width:60px;height:60px}
+ body.mrw-v8 .footer-brand{max-width:337px;gap:7px}
+ body.mrw-v8 .footer-brand .brand-lockup{width:270px;max-width:270px}
+ body.mrw-v8 .footer-promise{padding-left:0}
  body.mrw-v8 .site-header .brand-lockup>span{font-size:7.5px}
- body.mrw-v8 .footer-brand .brand-lockup>span{font-size:9.7px}
 }
 @media (max-width:380px){
- body.mrw-v8 .footer-brand .compass{width:48px;height:48px}
+ body.mrw-v8 .footer-brand .compass{flex-basis:48px;width:48px;height:48px}
+ body.mrw-v8 .footer-brand{max-width:276px}
+ body.mrw-v8 .footer-brand .brand-lockup{width:221px;max-width:221px}
  body.mrw-v8 .site-header .brand-lockup>span{font-size:6.2px}
- body.mrw-v8 .footer-brand .brand-lockup>span{font-size:8px}
 }
 
 /* Let all ten manufacturer logos fill each row without legacy empty cells. */
 body.mrw-v8 #manufacturer-network .network-logo{grid-column:auto}
+
 
 
