@@ -87,6 +87,78 @@ html=html.replace(/<article\b[^>]*class="[^"]*\bcategory-card\b[^"]*"[^>]*>[\s\S
   .replace(list[0],`<ul class="product-tags supply-tags-v11">${list[1]}${added}</ul>`);
 });
 if(supplyCardCount!==6)throw Error(`Expected six supply categories; got ${supplyCardCount}`);
+// Display the eight approved DVIDS reference emblems in the final brand band.
+const footerServices = [
+  {
+    "key": "army",
+    "file": "branch-icon-army.png",
+    "alt": "U.S. Army",
+    "width": 4217,
+    "height": 996
+  },
+  {
+    "key": "marines",
+    "file": "branch-icon-marines.png",
+    "alt": "U.S. Marine Corps",
+    "width": 78,
+    "height": 96
+  },
+  {
+    "key": "navy",
+    "file": "branch-icon-navy-new.png",
+    "alt": "U.S. Navy",
+    "width": 145,
+    "height": 60
+  },
+  {
+    "key": "air-force",
+    "file": "branch-icon-airforce.png",
+    "alt": "U.S. Air Force",
+    "width": 118,
+    "height": 92
+  },
+  {
+    "key": "space-force",
+    "file": "branch-icon-space-force.png",
+    "alt": "U.S. Space Force",
+    "width": 150,
+    "height": 150
+  },
+  {
+    "key": "coast-guard",
+    "file": "branch-icon-coastguard.png",
+    "alt": "U.S. Coast Guard",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "key": "national-guard",
+    "file": "branch-icon-nationalguard.png",
+    "alt": "U.S. National Guard",
+    "width": 90,
+    "height": 90
+  },
+  {
+    "key": "united-states",
+    "file": "branch-icon-non-agency.png",
+    "alt": "Great Seal of the United States",
+    "width": 600,
+    "height": 600
+  }
+];
+const footerGlobalPattern = /<div class="footer-global">[\s\S]*?<\/div>/g;
+if ([...html.matchAll(footerGlobalPattern)].length !== 1) {
+ throw Error('Expected exactly one footer globe placeholder.');
+}
+const footerEmblems = '<ul class="footer-service-emblems" role="list" aria-label="U.S. military and government emblems">' + footerServices.map(({key,file,alt,width,height}) =>
+ `<li data-service="${key}"><img src="assets/service-logos/${file}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async"></li>`
+).join('') + '</ul>';
+html = html.replace(footerGlobalPattern, footerEmblems);
+await fs.mkdir('dist/assets/service-logos', {recursive:true});
+for (const {file} of footerServices) {
+ await fs.copyFile(`revision-assets/service-logos/${file}`, `dist/assets/service-logos/${file}`);
+}
+
 html=html.replaceAll('viewbox=','viewBox=');
 html=html.replaceAll('content="noindex,nofollow" name="robots"','content="index,follow" name="robots"');
 html=html.replaceAll('content="noindex, nofollow" name="robots"','content="index,follow" name="robots"');
