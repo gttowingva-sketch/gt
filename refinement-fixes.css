@@ -146,3 +146,7 @@ body.mrw-v8 .footer-brand .brand-lockup b{color:#e86b13}
  body.mrw-v8 .site-header .brand-lockup>span{font-size:6.2px}
  body.mrw-v8 .footer-brand .brand-lockup>span{font-size:8px}
 }
+
+/* Let all ten manufacturer logos fill each row without legacy empty cells. */
+body.mrw-v8 #manufacturer-network .network-logo{grid-column:auto}
+

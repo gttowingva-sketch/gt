@@ -25,6 +25,17 @@ html=html.replace(/(<div class="[^"]*government-art[^"]*">\s*)(<img\b[^>]*>)/,(a
  return open+img.replace(/\bsrc="[^"]*"/,`src="assets/${governmentImage}"`).replace(/\bwidth="[^"]*"/,'width="2170"').replace(/\bheight="[^"]*"/,'height="725"');
 });
 if(!governmentImageReplaced)throw Error('Government image was not located');
+// Use the same fulfillment photograph from its high-resolution source.
+const fulfillmentImage='contract-fulfillment-original.jpg';
+const fulfillmentBytes=await fs.readFile(`revision-assets/${fulfillmentImage}`);
+if(createHash('sha256').update(fulfillmentBytes).digest('hex')!=='6a7c6e3493a16511a589d1a4bde2e54a9909eb3f8ec1dc8acc18fbd996ee7691')throw Error('Fulfillment photograph checksum mismatch');
+await fs.writeFile(`dist/assets/${fulfillmentImage}`,fulfillmentBytes);
+let fulfillmentImageCount=0;
+html=html.replace(/<img\b[^>]*alt="Contract Fulfillment[^"]*"[^>]*>/g,img=>{
+ fulfillmentImageCount++;
+ return img.replace(/\bsrc="[^"]*"/,`src="assets/${fulfillmentImage}"`).replace(/\bwidth="[^"]*"/,'width="1999"').replace(/\bheight="[^"]*"/,'height="1333"');
+});
+if(fulfillmentImageCount!==1)throw Error(`Expected one fulfillment photograph; found ${fulfillmentImageCount}`);
 const plane=html.match(/<div class="[^"]*government-art[^"]*">\s*<img[^>]*src="([^"]+)"/);
 if(!plane)throw Error('Aircraft source not located');
 html=html.replace(/(<div class="[^"]*government-art[^"]*">)/,`<div class="government-backdrop" aria-hidden="true" style="background-image:url('${plane[1]}')"></div>$1`);
@@ -167,3 +178,4 @@ await fs.writeFile('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n
 await fs.writeFile('dist/index.html',html);
 await fs.writeFile('dist/revision-status.json',JSON.stringify({revision:'refined-v8-20260930',baseline:'4c707c8b3f14890d20fffc29158ea362713de4c1',motionCards:cards,logos:brands.length,liveSiteChanged:false,sha256:createHash('sha256').update(html).digest('hex')},null,2));
 console.log('V8_HTML_READY: targeted revisions only; original content and interactions retained.');
+
