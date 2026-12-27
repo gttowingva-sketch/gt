@@ -81,6 +81,7 @@ body.mrw-v8 .footer-brand-stack{
  container-type:inline-size;
  justify-self:center;
 }
+body.mrw-v8 .footer-brand-stack>a{display:block}
 body.mrw-v8 .footer-tagline{
  display:flex;
  flex-wrap:wrap;
