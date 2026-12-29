@@ -25,6 +25,10 @@ try{
   await page.evaluate(async()=>{document.querySelectorAll('img').forEach(i=>i.loading='eager');await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
   const data=await page.evaluate(()=>{
    const band=document.querySelector('#automotive-network');
+   const order=['government','suppliers','supply-categories','capabilities-motion','automotive','automotive-network','about','contact'];
+   const visibleIds=[...document.querySelectorAll('main > section[id]')].map(e=>e.id).filter(id=>order.includes(id));
+   if(visibleIds.join()!==order.join())throw Error('Unexpected section order: '+visibleIds);
+   if(!document.querySelector('#dealership')||!document.querySelector('#fleet')||document.querySelector('#restoration,#refinishing'))throw Error('Service cards do not match the commercial catalog.');
    const logos=[...band.querySelectorAll('[data-automotive-brand]')];
    const r=band.getBoundingClientRect();
    return {width:innerWidth,bandWidth:r.width,bandHeight:r.height,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),
@@ -42,9 +46,9 @@ try{
     manufacturerLogos:document.querySelectorAll('#manufacturer-network .network-logo').length,
     aboutImage:document.querySelector('#about .about-backdrop img')?.getAttribute('src')};
   });
-  if(data.overflow>1||Math.abs(data.bandWidth-width)>1||data.previousId!=='automotive'||data.nextId!=='government'||data.loadedLogos!==10||!data.mapLoaded||data.brokenImages.length||errors.length||JSON.stringify(data.brands)!==JSON.stringify(expected)||data.automotiveCards!==4||data.governmentCards!==4||data.supplyCards!==6||data.manufacturerLogos!==10||!data.text.endsWith('dealership and fleet.'))throw Error(JSON.stringify({data,errors}));
+  if(data.overflow>1||Math.abs(data.bandWidth-width)>1||data.previousId!=='automotive'||data.nextId!=='about'||data.loadedLogos!==10||!data.mapLoaded||data.brokenImages.length||errors.length||JSON.stringify(data.brands)!==JSON.stringify(expected)||data.automotiveCards!==2||data.governmentCards!==4||data.supplyCards!==6||data.manufacturerLogos!==10||!data.text.includes('dealership and fleet partners'))throw Error(JSON.stringify({data,errors}));
   await page.locator('#automotive-network .an-cta').click();
-  await page.waitForFunction(()=>document.querySelector('#inquiry-type').value==='Automotive service');
+  await page.waitForFunction(()=>document.querySelector('#inquiry-type').value==='Dealership and fleet services');
   data.automotiveContactButtonWorks=true;
   // Other original capability controls remain untouched.
   await page.locator('#dealership [data-detail]').click();
@@ -54,7 +58,7 @@ try{
   if(width===1920||width===390)await page.locator('#automotive-network').screenshot({path:`automotive-network-checks/${width}.jpg`,type:'jpeg',quality:90});
   results.push(data);await page.close();
  }
- const report={passed:true,revision:'automotive-network-20261002',scope:'One new Automotive partner band only',results};
+ const report={passed:true,revision:'automotive-network-20261002',scope:'Dealership and fleet services with partner band',results};
  await fs.writeFile('automotive-network-checks/qa.json',JSON.stringify(report,null,2));
  console.log('AUTOMOTIVE_NETWORK_BROWSER_QA_PASSED',JSON.stringify(report));
 }finally{await browser.close();server.close();}

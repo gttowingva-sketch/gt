@@ -54,17 +54,13 @@ const cleanedHead = head.replace(/<meta\b[^>]*>/gi, tag => {
 const tags = metadata.map(([attributeName, key, content]) => `<meta ${attributeName}="${key}" content="${content}"/>`).join('\n');
 const updatedHead = cleanedHead.replace(/(<head\b[^>]*>\s*<meta\b[^>]*charset[^>]*>)/i, `$1\n${tags}`);
 if (updatedHead === cleanedHead) throw Error('The charset metadata insertion point is missing.');
-// Keep the approved social card; supply independent metadata for organic search.
-const searchTitle = 'MR.WHEELS | Federal & Defense Supply • Fleet Services';
-const searchDescription = 'Parts and equipment for government, defense and industrial operations. Dependable automotive and fleet services, built around your needs.';
+// The canonical page already carries its government-first title and description.
 const iconPath = '/favicon-target.png';
 function replaceOne(input, pattern, replacement) {
   if (Array.from(input.matchAll(pattern)).length !== 1) throw Error('Missing or duplicate search metadata: ' + pattern);
   return input.replace(pattern, replacement);
 }
-let finalHead = replaceOne(updatedHead, /<title\b[^>]*>[\s\S]*?<\/title>/gi, '<title>' + escapeAttribute(searchTitle) + '</title>');
-finalHead = replaceOne(finalHead, /<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/gi, '<meta name="description" content="' + escapeAttribute(searchDescription) + '"/>');
-finalHead = replaceOne(finalHead, /<link\b(?=[^>]*\brel=["']icon["'])[^>]*>/gi, '<link rel="icon" type="image/png" sizes="192x192" href="' + iconPath + '"/>');
+const finalHead = replaceOne(updatedHead, /<link\b(?=[^>]*\brel=["']icon["'])[^>]*>/gi, '<link rel="icon" type="image/png" sizes="192x192" href="' + iconPath + '"/>');
 const after = before.replace(head, () => finalHead);
 
 await fs.mkdir('dist/assets', {recursive: true});

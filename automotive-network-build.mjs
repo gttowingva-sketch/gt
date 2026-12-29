@@ -6,13 +6,15 @@ const before=await fs.readFile('dist/index.html','utf8');
 if(before.includes('id="automotive-network"'))throw Error('Automotive network already exists: refusing to duplicate it.');
 const section=await fs.readFile('automotive-network.html','utf8');
 const css=await fs.readFile('automotive-network.css','utf8');
-const marker=/<div\b(?=[^>]*\bclass="section-bridge bridge-long")[^>]*><span><\/span><\/div>(?=<section\b[^>]*\bid="government")/;
-const match=before.match(marker);
-if(!match)throw Error('Expected Automotive / Government transition not found. No output was changed.');
-if(before.lastIndexOf('id="automotive"',match.index)<0)throw Error('Automotive section not found before insertion.');
+const marker='<!-- automotive-network -->';
+if (before.split(marker).length !== 2 || !before.includes('id="automotive"') ||
+    before.indexOf('id="automotive"') > before.indexOf(marker) ||
+    before.indexOf(marker) > before.indexOf('id="about"')) {
+  throw Error('Expected one partner band slot after dealership and fleet services, before About.');
+}
 const style=`<style id="mrw-automotive-network-css">${css}</style>`;
 const after=before.replace(marker,section).replace('</head>',style+'</head>');
-if(after.replace(section,match[0]).replace(style,'')!==before)throw Error('Unrelated content changed.');
+if(after.replace(section,marker).replace(style,'')!==before)throw Error('Unrelated content changed.');
 const manifest=JSON.parse(await fs.readFile('automotive-network-manifest.json','utf8'));
 if(manifest.logos.length!==10)throw Error('Exactly ten approved logos are required.');
 await fs.mkdir('dist/assets/automotive-network',{recursive:true});
@@ -24,7 +26,7 @@ for(const logo of manifest.logos){
 await fs.writeFile('dist/index.html',after);
 await fs.writeFile('dist/automotive-network-status.json',JSON.stringify({
  revision:'automotive-network-20261002',approvedLogoCount:10,
- placement:'After Automotive cards; before Government Supply',
+ placement:'After dealership and fleet services, before About',
  originalPageUnchangedOutsideNewBand:true,
  approvedSourceSha256:manifest.approvedSourceSha256,
  baselineSha256:createHash('sha256').update(before).digest('hex'),
