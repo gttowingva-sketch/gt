@@ -72,3 +72,33 @@ console.log('SOCIAL_PREVIEW_OK: approved 1200x630 PNG; Open Graph and Twitter me
 // Public IndexNow ownership file for search engine change notifications.
 const indexNowKey = '63a0c9e77df8b72c4d55f473f5ed5a09';
 await fs.writeFile('dist/' + indexNowKey + '.txt', indexNowKey);
+
+// Build the buyer profile from the same wordmark and organization record as the home page.
+const supplierUrl = 'https://www.mr-wheels.com/federal-supply';
+const supplierTemplate = await fs.readFile('federal-supply.html', 'utf8');
+const homeSchema = JSON.parse(after.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const company = homeSchema['@graph'].find(node => node['@type'] === 'Organization');
+const website = homeSchema['@graph'].find(node => node['@type'] === 'WebSite');
+const brand = after.match(/<a aria-label="MR.WHEELS home"[^>]*>[\s\S]*?<\/a>/)[0]
+  .replace('href="#main-content"', 'href="/"').replace('src="assets/', 'src="/assets/');
+const supplierSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [company, website, {
+    '@type': 'AboutPage', '@id': supplierUrl + '#webpage', url: supplierUrl,
+    name: 'MR.WHEELS LLC | Federal Supplier Profile', inLanguage: 'en-US',
+    isPartOf: {'@id': website['@id']}, mainEntity: {'@id': company['@id']}
+  }]
+};
+const supplierPage = supplierTemplate.replace('<!-- brand-link -->', brand)
+  .replace('<!-- supplier-data -->', '<script type="application/ld+json">' + JSON.stringify(supplierSchema) + '</script>');
+for (const value of [company.naics, ...company.identifier.map(item => item.value)]) {
+  if (!supplierTemplate.includes('>' + value + '<')) throw Error('Supplier ID mismatch: ' + value);
+}
+if (!supplierPage.includes('href="' + supplierUrl + '"') || !after.includes('href="/federal-supply"')) {
+  throw Error('Check the canonical URL and inbound link for the supplier page.');
+}
+await fs.mkdir('dist/federal-supply', {recursive: true});
+await fs.writeFile('dist/federal-supply/index.html', supplierPage);
+const sitemap = await fs.readFile('dist/sitemap.xml', 'utf8');
+const updatedSitemap = replaceOne(sitemap, /<\/urlset>/g, '<url><loc>' + supplierUrl + '</loc></url></urlset>');
+await fs.writeFile('dist/sitemap.xml', updatedSitemap);
