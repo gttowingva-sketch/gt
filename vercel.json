@@ -24,6 +24,16 @@
       "source": "/nsn-parts-sourcing/index.html",
       "destination": "/nsn-parts-sourcing",
       "permanent": true
+    },
+    {
+      "source": "/government-supply.html",
+      "destination": "/federal-supply",
+      "permanent": true
+    },
+    {
+      "source": "/automotive.html",
+      "destination": "/#automotive",
+      "permanent": true
     }
   ]
 }
