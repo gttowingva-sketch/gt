@@ -3,18 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Federal Supplier Profile | MR.WHEELS LLC | CAGE 24AQ8</title>
-<meta name="description" content="Review MR.WHEELS LLC's federal supplier information, CAGE 24AQ8, UEI QJ8LNNFVM586 and NAICS 423120. Request a quote by NSN or manufacturer part number.">
-<link rel="canonical" href="https://www.mr-wheels.com/federal-supply">
+<!-- page-meta -->
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-target.png">
 <meta name="theme-color" content="#080c0f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MR.WHEELS">
-<meta property="og:title" content="MR.WHEELS LLC | Federal Supplier Profile">
-<meta property="og:description" content="Federal and defense parts sourcing in Sterling, Virginia. CAGE 24AQ8. View procurement details and request a quote.">
-<meta property="og:url" content="https://www.mr-wheels.com/federal-supply">
 <meta property="og:image" content="https://www.mr-wheels.com/assets/mr-wheels-share-v1.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
 <!-- supplier-data -->
 <style>
 :root{color-scheme:dark;--accent:#ff7c26;--line:#30363b;--paper:#f6f7f6;--secondary:#c5cbd0}
@@ -94,7 +90,34 @@ footer{border-top:1px solid var(--line);font-size:13px;color:#b2bac2}
  dt{font-size:10px}dd{font-size:clamp(15px,4.3vw,18px)}.lead{font-size:16px}.eyebrow{letter-spacing:.11em}
  dl div+div{padding-left:12px}.wrap{width:89%}
 }
+.inline{text-decoration-color:var(--accent);text-underline-offset:.21em}
+.crumbs{display:flex;gap:7px 12px;align-items:center;flex-wrap:wrap;color:#c6cdd1;font-size:13px;margin-bottom:22px}
+.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.crumbs span[aria-hidden]{color:var(--accent)}.crumbs [aria-current]{color:white}
+.guide h1{font-size:clamp(34px,4.7vw,72px);max-width:20ch;text-wrap:balance}
+.guide .hero img{object-position:center 55%}
+.guide .hero:before{background:linear-gradient(90deg,#07090b 0%,#080a0de8 28%,#080a0dc9 49%,#080a0d33 90%)}
+.guide .hero .wrap{padding-block:clamp(32px,4.8vw,72px)}
+.guide .detail{gap:6%}
+.guide .list-link{margin-top:16px;font-size:13px;line-height:1.5}
+.guide .list-link span{color:var(--accent);font-size:19px}
+.guide .note{margin-top:6px}
+.guide .aside-note{margin:24px 0;border-left:2px solid var(--accent);padding:6px 0 6px 18px;font-size:15px;color:#dde3e5}
+.guide .aside-note strong{display:block;color:var(--paper);margin-bottom:4px}
+.guide .actions a:nth-of-type(2){background:#07090ba6;color:var(--paper);border-color:#ebeff377}
+.guide .actions a:nth-of-type(2):hover{color:#111;background:white}
+@media(max-width:740px){
+ .guide .hero:before{background:linear-gradient(90deg,#07090bf5,#07090ba1),linear-gradient(0deg,#07090b72,transparent)}
+ .guide h1{font-size:clamp(30px,8.3vw,46px)}
+ .crumbs{font-size:12px;gap:4px 8px}
+}
 @media print{
+ .crumbs,.guide .aside-note{display:none}.guide h1{max-width:none;font-size:24pt}
+ .guide .detail{padding-block:10pt}.guide .hero .wrap{padding-block:12pt}
+ .guide .products li{padding:6pt 0}.guide .request li{margin-bottom:4pt}
+ .guide .inline,.inline{color:inherit;text-decoration:none}
+ .guide .lead{max-width:none}
+
  @page{size:letter;margin:.55in}
  :root{color-scheme:light;--paper:#111;--secondary:#23282d;--accent:#963900;--line:#a9b1b9}
  body,header,.hero,.register{background:white;color:#111}
@@ -125,7 +148,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:#b2bac2}
     <div class="wrap">
       <p class="eyebrow">MR.WHEELS LLC · Sterling, VA</p>
       <h1>Federal supplier <br>profile</h1>
-      <p class="lead">MR.WHEELS LLC is a woman-owned wholesale supplier in Sterling, Virginia. We source new vehicle and trailer parts, aerospace components and industrial hardware for federal agencies and defense contractors.</p>
+      <p class="lead">MR.WHEELS LLC is a <a class="inline" href="https://search.certifications.sba.gov/profile/QJ8LNNFVM586/24AQ8" aria-label="Woman-owned supplier profile on SBA Small Business Search">woman-owned wholesale supplier</a> in Sterling, Virginia. We source new vehicle and trailer parts, aerospace components and industrial hardware for federal agencies and defense contractors.</p>
       <div class="actions">
         <a href="#request">Request a quote <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
         <button hidden type="button" id="print">Print profile <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM16 11.5h2"/></svg></button>
@@ -145,7 +168,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:#b2bac2}
       <p class="eyebrow">Supply categories</p>
       <h2 id="scope">What we source</h2>
       <ul class="products">
-        <li><h3>Vehicle and trailer parts</h3><p>Brake, suspension, steering and drivetrain components for fleet and military vehicles.</p></li>
+        <li><h3><a class="inline" href="/vehicle-trailer-parts">Vehicle and trailer parts</a></h3><p>Brake, suspension, steering and drivetrain components for fleet and military vehicles.</p></li>
         <li><h3>Aerospace and mechanical components</h3><p>Bearings, seals, aircraft fasteners and hydraulic components specified by part number.</p></li>
         <li><h3>Industrial supplies</h3><p>Commercial hardware, hose assemblies, filters and maintenance supplies.</p></li>
       </ul>
@@ -155,7 +178,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:#b2bac2}
       <p class="eyebrow">Procurement</p>
       <h2 id="request">Request a quote</h2>
       <ol>
-        <li><div><strong>Identify the item.</strong> Include the National Stock Number (NSN) or manufacturer’s part number, along with any required manufacturer CAGE code.</div></li>
+        <li><div><strong>Identify the item.</strong> Include the <a class="inline" href="/nsn-parts-sourcing">National Stock Number (NSN) or manufacturer’s part number</a>, along with any required manufacturer CAGE code.</div></li>
         <li><div><strong>Specify delivery.</strong> List the quantity, unit of issue, destination ZIP code and required delivery date for each item.</div></li>
         <li><div><strong>List contract requirements.</strong> Include any source restrictions, packaging, inspection and traceability requirements. We review these before quoting.</div></li>
       </ol>
@@ -169,9 +192,11 @@ footer{border-top:1px solid var(--line);font-size:13px;color:#b2bac2}
   <a href="/#contact">Contact MR.WHEELS</a>
 </div></footer>
 <script>
-const printButton = document.getElementById('print');
-printButton.addEventListener('click', () => window.print());
-printButton.hidden = false;
+const printButton = document.getElementById("print");
+if (printButton) {
+  printButton.addEventListener('click', () => window.print());
+  printButton.hidden = false;
+}
 </script>
 </body>
 </html>

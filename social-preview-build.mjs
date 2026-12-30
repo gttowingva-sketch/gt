@@ -1,7 +1,8 @@
+import {guides, renderGuide} from './buyer-guides.mjs';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 
-// Preserve the complete live-site build, then update sharing metadata only.
+// Build the home page first so all pages use the same identity and assets.
 await import('./automotive-network-build.mjs');
 
 const imagePath = 'assets/mr-wheels-share-v1.png';
@@ -83,24 +84,74 @@ const company = homeSchema['@graph'].find(node => node['@type'] === 'Organizatio
 const website = homeSchema['@graph'].find(node => node['@type'] === 'WebSite');
 const brand = after.match(/<a aria-label="MR.WHEELS home"[^>]*>[\s\S]*?<\/a>/)[0]
   .replace('href="#main-content"', 'href="/"').replace('src="assets/', 'src="/assets/');
-const supplierSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [company, website, {
-    '@type': 'AboutPage', '@id': supplierUrl + '#webpage', url: supplierUrl,
-    name: 'MR.WHEELS LLC | Federal Supplier Profile', inLanguage: 'en-US',
-    isPartOf: {'@id': website['@id']}, mainEntity: {'@id': company['@id']}
-  }]
+const profile = {
+  slug: 'federal-supply',
+  name: 'Federal supplier profile',
+  title: 'Federal Supplier Profile | MR.WHEELS LLC | CAGE 24AQ8',
+  description: 'Find MR.WHEELS LLC on SAM.gov and SBA Small Business Search. Check CAGE 24AQ8, UEI QJ8LNNFVM586 and NAICS 423120, then request a parts quote.'
 };
-const supplierPage = supplierTemplate.replace('<!-- brand-link -->', brand)
-  .replace('<!-- supplier-data -->', '<script type="application/ld+json">' + JSON.stringify(supplierSchema) + '</script>');
+const pages = [profile, ...guides];
+const urls = [website.url];
+const orgRef = {'@id': company['@id']};
+const websiteRef = {'@id': website['@id']};
+const home = {name: 'Home', url: website.url};
 for (const value of [company.naics, ...company.identifier.map(item => item.value)]) {
   if (!supplierTemplate.includes('>' + value + '<')) throw Error('Supplier ID mismatch: ' + value);
 }
-if (!supplierPage.includes('href="' + supplierUrl + '"') || !after.includes('href="/federal-supply"')) {
-  throw Error('Check the canonical URL and inbound link for the supplier page.');
+for (const page of pages) {
+  const url = new URL(page.slug, website.url).href;
+  if (!after.includes('href="/' + page.slug + '"') || urls.includes(url)) {
+    throw Error('Missing home link or duplicate URL for ' + page.slug);
+  }
+  urls.push(url);
+  const isProfile = page === profile;
+  const trail = isProfile ? [home] : [home, {name:profile.name, url:supplierUrl}];
+  trail.push({name:page.name, url});
+  const breadcrumb = {
+    '@type':'BreadcrumbList', '@id': url + '#breadcrumb',
+    itemListElement: trail.map(({name, url}, i) => ({
+      '@type':'ListItem', position:i + 1, name, item:url
+    }))
+  };
+  const webpage = {
+    '@type': isProfile ? 'AboutPage' : 'WebPage', '@id':url + '#webpage',
+    url, name:page.title, description:page.description, inLanguage:'en-US',
+    isPartOf: websiteRef, publisher: orgRef, breadcrumb:{'@id':breadcrumb['@id']},
+    ...(isProfile ? {mainEntity:orgRef} : {about:{'@type':'Thing',name:page.name}})
+  };
+  const schema = {'@context':'https://schema.org','@graph':[company,website,webpage,breadcrumb]};
+  const pageTitle = escapeAttribute(page.title);
+  const summary = escapeAttribute(page.description);
+  const meta = [
+    '<title>' + pageTitle + '</title>',
+    '<meta name="description" content="' + summary + '">',
+    '<link rel="canonical" href="' + url + '">',
+    '<meta property="og:title" content="' + pageTitle + '">',
+    '<meta property="og:description" content="' + summary + '">',
+    '<meta property="og:url" content="' + url + '">',
+    ...metadata.filter(([, key]) => !['og:site_name','og:image','twitter:card'].includes(key))
+      .map(([attr, key, value]) => {
+        const content = key === 'twitter:title' ? pageTitle : key === 'twitter:description' ? summary : value;
+        return `<meta ${attr}="${key}" content="${content}">`;
+      })
+  ].join('\n');
+  let html = supplierTemplate.replace('<!-- page-meta -->', meta)
+    .replace('<!-- brand-link -->', brand)
+    .replace('<!-- supplier-data -->', '<script type="application/ld+json">' + JSON.stringify(schema) + '</script>');
+  if (!isProfile) {
+    await fs.access('dist/assets/' + page.hero);
+    html = replaceOne(html, /<main>[\s\S]*?<\/main>/g, renderGuide(page, company.email));
+  }
+  if (!html.includes('href="' + url + '"') || !html.includes('aria-label="MR.WHEELS home"') ||
+      !html.includes('<h1>') || html.includes('noindex')) throw Error('Incomplete page at ' + url);
+  await fs.mkdir('dist/' + page.slug, {recursive:true});
+  await fs.writeFile('dist/' + page.slug + '/index.html', html);
 }
-await fs.mkdir('dist/federal-supply', {recursive: true});
-await fs.writeFile('dist/federal-supply/index.html', supplierPage);
-const sitemap = await fs.readFile('dist/sitemap.xml', 'utf8');
-const updatedSitemap = replaceOne(sitemap, /<\/urlset>/g, '<url><loc>' + supplierUrl + '</loc></url></urlset>');
-await fs.writeFile('dist/sitemap.xml', updatedSitemap);
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...urls.map(url => '  <url><loc>' + url + '</loc></url>'),
+  '</urlset>', ''
+].join('\n');
+await fs.writeFile('dist/sitemap.xml',sitemap);
+console.log('PUBLIC_PAGES_OK',urls);

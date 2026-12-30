@@ -2,5 +2,28 @@
   "version": 2,
   "framework": null,
   "buildCommand": "node social-preview-build.mjs",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/federal-supply/index.html",
+      "destination": "/federal-supply",
+      "permanent": true
+    },
+    {
+      "source": "/vehicle-trailer-parts/index.html",
+      "destination": "/vehicle-trailer-parts",
+      "permanent": true
+    },
+    {
+      "source": "/nsn-parts-sourcing/index.html",
+      "destination": "/nsn-parts-sourcing",
+      "permanent": true
+    }
+  ]
 }

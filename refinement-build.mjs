@@ -16,7 +16,9 @@ html=html.replace(/(<div class="mission-flag">[\s\S]*?<\/div>)/,block=>{if(!bloc
 if(!flagChanged)throw Error('Flag was not located');
 const art=(cls,file)=>`<div class="${cls}" aria-hidden="true"><img src="assets/${file}" alt="" loading="lazy" decoding="async"></div>`;
 html=html.replace(/(<section\b[^>]*class="[^"]*process-section[^"]*"[^>]*>)/,`$1${art('process-art','soldier-sunset-clean.webp')}<div class="process-shade" aria-hidden="true"></div>`);
-html=html.replace(/(<section\b[^>]*id="about"[^>]*>)/,`$1${art('about-backdrop','about-clean-aerial-final.png')}<div class="about-shade" aria-hidden="true"></div>`);
+html=html.replace(/(<section\b[^>]*id="about"[^>]*>)/,`$1${art('about-backdrop','about-aerial.webp')}<div class="about-shade" aria-hidden="true"></div>`);
+await fs.copyFile('revision-assets/cargo.webp','dist/assets/cargo.webp');
+html=html.replaceAll('src="assets/motion-global-logistics.jpg"','src="assets/cargo.webp"');
 const governmentImage='government-sunset-wide.webp';
 await fs.copyFile(`revision-assets/${governmentImage}`,`dist/assets/${governmentImage}`);
 let governmentImageReplaced=false;
@@ -26,9 +28,9 @@ html=html.replace(/(<div class="[^"]*government-art[^"]*">\s*)(<img\b[^>]*>)/,(a
 });
 if(!governmentImageReplaced)throw Error('Government image was not located');
 // Use the same fulfillment photograph from its high-resolution source.
-const fulfillmentImage='contract-fulfillment-original.jpg';
+const fulfillmentImage='contract-fulfillment.webp';
 const fulfillmentBytes=await fs.readFile(`revision-assets/${fulfillmentImage}`);
-if(createHash('sha256').update(fulfillmentBytes).digest('hex')!=='6a7c6e3493a16511a589d1a4bde2e54a9909eb3f8ec1dc8acc18fbd996ee7691')throw Error('Fulfillment photograph checksum mismatch');
+if(createHash('sha256').update(fulfillmentBytes).digest('hex')!=='895a6547c14b8294804b038a6805ca83a03b0a369891506ddd218cd243ef16f9')throw Error('Fulfillment photograph checksum mismatch');
 await fs.writeFile(`dist/assets/${fulfillmentImage}`,fulfillmentBytes);
 let fulfillmentImageCount=0;
 html=html.replace(/<img\b[^>]*alt="Contract Fulfillment[^"]*"[^>]*>/g,img=>{
@@ -64,7 +66,7 @@ const brands=['caterpillar','bosch','zf','timken','denso','cummins','lockheed-ma
 for(const brand of brands){const name=`${brand}-optical.png`;await fs.copyFile(`revision-assets/${name}`,`dist/assets/${name}`);html=html.replaceAll(`src="assets/${brand}.svg"`,`src="assets/${name}"`);}
 await fs.copyFile('revision-assets/warehouse-scene.webp','dist/assets/warehouse-scene.webp');
 await fs.copyFile('revision-assets/about-aerial-v10.jpg','dist/assets/about-aerial-v10.jpg');
-await fs.copyFile('revision-assets/about-clean-aerial-final.png','dist/assets/about-clean-aerial-final.png');
+await fs.copyFile('revision-assets/about-aerial.webp','dist/assets/about-aerial.webp');
 // Clean photo removes baked-in text while retaining the approved scene and layout.
 await fs.copyFile('revision-assets/soldier-v10-clean.webp','dist/assets/soldier-v10-clean.webp');
 html=html.replaceAll('assets/soldier-sunset-clean.webp','assets/soldier-v10-clean.webp');

@@ -1,1 +1,1 @@
-{"name":"mrwheels-fullwidth-preview","private":true,"version":"7.0.0","scripts":{"build":"node revision-build.mjs"}}
+{"name":"mrwheels-fullwidth-preview","private":true,"version":"7.0.0","scripts":{"build":"node social-preview-build.mjs"}}
