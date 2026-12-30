@@ -51,7 +51,9 @@ const cleanedHead = head.replace(/<meta\b[^>]*>/gi, tag => {
   const key = attribute(tag, 'property') ?? attribute(tag, 'name');
   return replacedKeys.has(key?.toLowerCase()) ? '' : tag;
 });
-const tags = metadata.map(([attributeName, key, content]) => `<meta ${attributeName}="${key}" content="${content}"/>`).join('\n');
+// The Search Console URL-prefix property relies on this public homepage tag.
+const googleSiteVerification = '<meta name="google-site-verification" content="uwgDygNq1sSjnMSlAgxC99OaCKFbDJhut7KeQrHcszg" />';
+const tags = googleSiteVerification + '\n' + metadata.map(([attributeName, key, content]) => `<meta ${attributeName}="${key}" content="${content}"/>`).join('\n');
 const updatedHead = cleanedHead.replace(/(<head\b[^>]*>\s*<meta\b[^>]*charset[^>]*>)/i, `$1\n${tags}`);
 if (updatedHead === cleanedHead) throw Error('The charset metadata insertion point is missing.');
 // The canonical page already carries its government-first title and description.
