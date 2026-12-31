@@ -87,8 +87,8 @@ const brand = after.match(/<a aria-label="MR.WHEELS home"[^>]*>[\s\S]*?<\/a>/)[0
 const profile = {
   slug: 'federal-supply',
   name: 'Federal supplier profile',
-  title: 'Federal Supplier Profile | MR.WHEELS LLC | CAGE 24AQ8',
-  description: 'Find MR.WHEELS LLC on SAM.gov and SBA Small Business Search. Check CAGE 24AQ8, UEI QJ8LNNFVM586 and NAICS 423120, then request a parts quote.'
+  title: 'Federal Supplier Profile | MR.WHEELS | CAGE 24AQ8',
+  description: 'Find MR.WHEELS on SAM.gov and SBA Small Business Search. Check CAGE 24AQ8, UEI QJ8LNNFVM586 and NAICS 423120, then request a parts quote.'
 };
 const pages = [profile, ...guides];
 const urls = [website.url];
@@ -155,3 +155,14 @@ const sitemap = [
 ].join('\n');
 await fs.writeFile('dist/sitemap.xml',sitemap);
 console.log('PUBLIC_PAGES_OK',urls);
+
+// Check the finished pages, including generated metadata and print-only markup.
+const companyWithSuffix = /\bmr[.\s-]*wheels[\s,]*l\.?\s*l\.?\s*c\b/i;
+for (const file of await fs.readdir('dist', {recursive: true})) {
+  if (!file.endsWith('.html')) continue;
+  const source = await fs.readFile('dist/' + file, 'utf8');
+  const html = source.replace(/&(?:nbsp|#160|#xa0);|%20/gi, ' ');
+  if (companyWithSuffix.test(html) || companyWithSuffix.test(html.replace(/<[^>]+>/g, ' '))) {
+    throw Error('Use the public brand MR.WHEELS without a company suffix in ' + file);
+  }
+}

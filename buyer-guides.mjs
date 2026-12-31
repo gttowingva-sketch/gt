@@ -3,11 +3,11 @@ export const guides = [
   {
     slug: 'nsn-parts-sourcing',
     name: 'NSN parts sourcing',
-    title: 'NSN Parts Sourcing for Federal Buyers | MR.WHEELS LLC',
+    title: 'NSN Parts Sourcing for Federal Buyers | MR.WHEELS',
     description: 'Request a quote by National Stock Number (NSN) or manufacturer part number. Check source restrictions, unit of issue, traceability and delivery details.',
     hero: 'warehouse-scene.webp', width: 1383, height: 972,
     headline: 'NSN parts sourcing',
-    intro: 'Have a National Stock Number (NSN) or a manufacturer part number? MR.WHEELS LLC checks the item, permitted sources and documentation before quoting parts for federal agencies and defense contractors.',
+    intro: 'Have a National Stock Number (NSN) or a manufacturer part number? MR.WHEELS checks the item, permitted sources and documentation before quoting parts for federal agencies and defense contractors.',
     label: 'Part identification',
     heading: 'What we check before quoting',
     items: [
@@ -29,11 +29,11 @@ export const guides = [
   {
     slug: 'vehicle-trailer-parts',
     name: 'Vehicle and trailer parts',
-    title: 'Vehicle & Trailer Parts for Federal Fleets | MR.WHEELS LLC',
+    title: 'Vehicle & Trailer Parts for Federal Fleets | MR.WHEELS',
     description: 'Source new vehicle and trailer parts for government fleets. Request pricing on brake, suspension, drivetrain, hub and trailer components by part number or NSN.',
     hero: 'hero-military-vehicles-v2.webp', width: 1536, height: 1024,
     headline: 'Vehicle &amp; trailer parts',
-    intro: 'MR.WHEELS LLC sources new replacement parts for government vehicles and trailers. We match each request to the specified model, axle or assembly and confirm the required quantities before quoting.',
+    intro: 'MR.WHEELS sources new replacement parts for government vehicles and trailers. We match each request to the specified model, axle or assembly and confirm the required quantities before quoting.',
     label: 'Wholesale supply · NAICS 423120',
     heading: 'Parts by assembly',
     items: [
@@ -69,7 +69,7 @@ export function renderGuide(page, email) {
         <a href="/federal-supply">Federal supplier profile</a><span aria-hidden="true">/</span>
         <span aria-current="page">${name}</span>
       </nav>
-      <p class="eyebrow">MR.WHEELS LLC · Federal supply</p>
+      <p class="eyebrow">MR.WHEELS · Federal supply</p>
       <h1>${headline}</h1>
       <p class="lead">${intro}</p>
       <div class="actions">
