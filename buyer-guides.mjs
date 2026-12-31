@@ -30,7 +30,7 @@ export const guides = [
     slug: 'vehicle-trailer-parts',
     name: 'Vehicle and trailer parts',
     title: 'Vehicle & Trailer Parts for Federal Fleets | MR.WHEELS',
-    description: 'Source new vehicle and trailer parts for government fleets. Request pricing on brake, suspension, drivetrain, hub and trailer components by part number or NSN.',
+    description: 'Find replacement parts for government vehicles and trailers. Request a quote by NSN or part number for brake, suspension, hub, and drivetrain components.',
     hero: 'hero-military-vehicles-v2.webp', width: 1536, height: 1024,
     headline: 'Vehicle &amp; trailer parts',
     intro: 'MR.WHEELS sources new replacement parts for government vehicles and trailers. We match each request to the specified model, axle or assembly and confirm the required quantities before quoting.',
