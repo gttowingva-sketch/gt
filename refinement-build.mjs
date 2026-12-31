@@ -3,10 +3,6 @@ import {createHash} from 'node:crypto';
 await import('./revision-build.mjs');
 let html=await fs.readFile('dist/index.html','utf8');
 if(!html.includes('fullwidth-v7-20260930'))throw Error('V7 baseline missing');
-// Preserve the prepared draft, then clear the visible enquiry fields.
-const draftAction='    link.click();link.remove();';
-if(html.split(draftAction).length!==2)throw Error('Expected one enquiry draft handler');
-html=html.replace(draftAction,draftAction+'\n    form.reset();');
 const baseline=html;
 await fs.writeFile('dist/v7-baseline.html',baseline);
 html=html.replace('class="mrw-v7"','class="mrw-v7 mrw-v8"');
@@ -77,18 +73,19 @@ const sepMatch=html.match(/<section\b[^>]*class="[^"]*mission-separator[^"]*"[^>
 const missionMatch=html.match(/<section\b[^>]*class="[^"]*\bmission\b[^"]*"[^>]*>/);
 if(sepMatch && missionMatch){ html=html.replace(sepMatch[0],''); const mi=html.indexOf(missionMatch[0]); if(mi>=0) html=html.slice(0,mi)+sepMatch[0]+html.slice(mi); }
 const v11SupplyExtras={
- 'LAND SYSTEMS':['Road Wheels','Wheel & Hub Assemblies','Drivetrain Components'],
+ 'GROUND VEHICLES & LAND SYSTEMS':['Road Wheels','Wheel & Hub Assemblies','Drivetrain Components'],
  'AEROSPACE':['Actuation Components','Flight Controls','Structural Hardware','Aerospace Fasteners'],
  'MECHANICAL':['Bushings','Shafts & Couplings','Precision Hardware','Springs'],
- 'FLUID & SEALING':['O-Rings','Fluid Connectors','Valves & Fittings','Pressure Components'],
- 'ELECTRICAL':['Connectors','Relays & Switches','Power Distribution','Circuit Protection','Terminal Blocks'],
- 'INDUSTRIAL':['Industrial Hoses','Abrasives & Cutting Tools','Material Handling','Maintenance Supplies','Shop Equipment']
+ 'HYDRAULICS & SEALING':['O-Rings','Fluid Connectors','Valves & Fittings','Pressure Components'],
+ 'ELECTRICAL & ELECTRONIC':['Connectors','Relays & Switches','Power Distribution','Circuit Protection','Terminal Blocks'],
+ 'INDUSTRIAL HARDWARE':['Industrial Hoses','Abrasives & Cutting Tools','Material Handling','Maintenance Supplies','Shop Equipment']
 };
 // Emit the complete approved lists at build time, including in file previews.
 const escapeTag=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 let supplyCardCount=0;
 html=html.replace(/<article\b[^>]*class="[^"]*\bcategory-card\b[^"]*"[^>]*>[\s\S]*?<\/article>/g,card=>{
- const key=card.match(/<h3>([^<]+)<\/h3>/)?.[1].replaceAll('&amp;','&').trim().toUpperCase();
+ // The inquiry label stays on one line even when the display heading has a forced break.
+ const key=card.match(/data-category="([^"]+)"/)?.[1].replaceAll('&amp;','&').trim().toUpperCase();
  const extras=v11SupplyExtras[key];
  if(!extras)throw Error(`Unexpected supply category: ${key}`);
  const list=card.match(/<ul class="product-tags">([\s\S]*?)<\/ul>/);

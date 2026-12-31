@@ -4,52 +4,52 @@ export const guides = [
     slug: 'nsn-parts-sourcing',
     name: 'NSN parts sourcing',
     title: 'NSN Parts Sourcing for Federal Buyers | MR.WHEELS',
-    description: 'Request a quote by National Stock Number (NSN) or manufacturer part number. Check source restrictions, unit of issue, traceability and delivery details.',
+    description: 'Request a quote by National Stock Number (NSN) or manufacturer’s part number. Review sourcing, packaging, and delivery requirements.',
     hero: 'warehouse-scene.webp', width: 1383, height: 972,
     headline: 'NSN parts sourcing',
-    intro: 'Have a National Stock Number (NSN) or a manufacturer part number? MR.WHEELS checks the item, permitted sources and documentation before quoting parts for federal agencies and defense contractors.',
+    intro: 'MR.WHEELS reviews each National Stock Number (NSN) or manufacturer’s part number against the sourcing and documentation requirements in your request for quotation (RFQ).',
     label: 'Part identification',
     heading: 'What we check before quoting',
     items: [
-      ['NSN and manufacturer reference', 'An NSN identifies a supply item. A manufacturer’s part number identifies a specific product. When both appear on your request, send both so we can compare the references and any required revision.'],
-      ['Source restrictions', 'If the requirement names an approved manufacturer, include its CAGE code and part number. We check the offered source against those details and flag any mismatch before quoting.'],
-      ['Quantity and packaging', 'A request for 30 boxes differs from a request for 30 individual items. We confirm the unit of issue, pack size and any individual labeling or preservation requirements.']
+      ['NSN and part number', 'We compare the NSN, manufacturer’s part number, and revision to confirm the requested item.'],
+      ['Source restrictions', 'If your RFQ specifies an approved source, we check the manufacturer’s CAGE code and part number against it.'],
+      ['Quantity and packaging', 'We verify the unit of issue, pack size, labeling, and preservation requirements.']
     ],
     exampleTitle: 'When a part number changes',
-    example: 'If a manufacturer offers a successor part, we identify the change and ask for direction. A catalog cross-reference alone does not establish acceptance.',
-    actionTitle: 'Build your RFQ',
+    example: 'If a manufacturer replaces a part number, we flag the change and ask you to confirm whether the replacement is acceptable.',
+    actionTitle: 'Prepare your RFQ',
     steps: [
-      ['Identify each line.', 'List the NSN, part number, manufacturer and revision when available. Specify whether alternatives are permitted.'],
-      ['Define the quantity.', 'Include the unit of issue, required pack size and any inspection or traceability documents.'],
-      ['Set both deadlines.', 'Include the quote due date and time zone, delivery date and destination ZIP code.']
+      ['Identify each line.', 'List the NSN, part number, manufacturer, and revision if available. Specify any source restrictions.'],
+      ['Define the quantity.', 'Include the unit of issue, pack size, and required inspection or traceability records.'],
+      ['Set both deadlines.', 'Include the quote deadline and time zone, required delivery date, and destination ZIP code.']
     ],
-    fields: ['NSN or manufacturer part number','Manufacturer and CAGE, if specified','Revision and allowed sources','Quantity and unit of issue','Packaging, inspection and traceability','Quote deadline and time zone','Delivery date and destination ZIP code'],
-    related: 'Vehicle and trailer parts', relatedSlug: 'vehicle-trailer-parts'
+    fields: ['NSN or manufacturer part number','Manufacturer and CAGE code, if specified','Revision and allowed sources','Quantity and unit of issue','Packaging, inspection, and traceability','Quote deadline and time zone','Delivery date and destination ZIP code'],
+    related: 'Vehicle &amp; Equipment Parts', relatedSlug: 'vehicle-trailer-parts'
   },
   {
     slug: 'vehicle-trailer-parts',
-    name: 'Vehicle and trailer parts',
-    title: 'Vehicle & Trailer Parts for Federal Fleets | MR.WHEELS',
-    description: 'Find replacement parts for government vehicles and trailers. Request a quote by NSN or part number for brake, suspension, hub, and drivetrain components.',
+    name: 'Vehicle & Equipment Parts',
+    title: 'Vehicle & Equipment Parts for Federal Fleets | MR.WHEELS',
+    description: 'Source replacement parts for government vehicles and equipment. Request a quote for brake, suspension, drivetrain, or hydraulic components by NSN or part number.',
     hero: 'hero-military-vehicles-v2.webp', width: 1536, height: 1024,
-    headline: 'Vehicle &amp; trailer parts',
-    intro: 'MR.WHEELS sources new replacement parts for government vehicles and trailers. We match each request to the specified model, axle or assembly and confirm the required quantities before quoting.',
+    headline: 'Vehicle &amp; Equipment Parts',
+    intro: 'MR.WHEELS sources replacement parts for government vehicles and equipment. We review part numbers, assembly specifications, and delivery requirements before quoting.',
     label: 'Wholesale supply · NAICS 423120',
     heading: 'Parts by assembly',
     items: [
-      ['Brakes and wheel ends', 'Brake components, bearings, seals and hub assemblies. An axle model and the required position help distinguish similar parts on the same vehicle.'],
-      ['Suspension and drivetrain', 'Bushings, springs, steering components and drivetrain parts. Include the platform, model year and any manufacturer part number on the existing assembly.'],
-      ['Trailer components and hardware', 'Deck hardware, fasteners, hose assemblies and suspension parts. For a kit, identify the kit number and specify whether you need the complete set or individual components.']
+      ['Brakes and wheel ends', 'Brake assemblies, wheel bearings, seals, and hubs. Specify the axle model and mounting position to identify the correct part.'],
+      ['Suspension, steering, and drivetrain', 'Bushings, springs, tie rods, and drive shafts. Include the vehicle model, year, and assembly number when available.'],
+      ['Hydraulics and equipment hardware', 'Hydraulic hoses, fittings, seals, and mounting hardware. For repair kits, specify the kit number and whether you need the full kit or individual components.']
     ],
     exampleTitle: 'For a mixed fleet',
-    example: 'Group identical parts by part number and list quantities separately for each delivery site. Flag model years or axle configurations that may need different components.',
+    example: 'Group requests by part number and delivery site. Note any differences in model year or axle configuration.',
     actionTitle: 'Request a parts quote',
     steps: [
-      ['Identify the part.', 'Provide the manufacturer part number or NSN. If neither is available, include the vehicle or trailer model, assembly and position.'],
-      ['Specify the order.', 'State the number of individual parts or complete kits. Note any required manufacturer, packaging or traceability records.'],
-      ['Confirm delivery.', 'List the destination ZIP code and required arrival date. Let us know if you need a single shipment or separate deliveries.']
+      ['Identify the part.', 'Provide the NSN or manufacturer’s part number. If unavailable, list the vehicle or equipment model, assembly, and part location.'],
+      ['Specify the order.', 'State the quantity and unit of issue. Include any manufacturer, packaging, or traceability requirements.'],
+      ['Confirm delivery.', 'List the destination ZIP code and required delivery date for each shipment.']
     ],
-    fields: ['Vehicle or trailer model and year','Axle, assembly or position','Manufacturer, part number or NSN','Quantity and unit (each or kit)','Sourcing, packaging and documentation','Destination ZIP code and delivery date','Quote deadline and time zone'],
+    fields: ['Vehicle or equipment model and year','Axle, assembly, or position','Manufacturer, part number, or NSN','Quantity and unit (each or kit)','Sourcing, packaging, and documentation','Destination ZIP code and delivery date','Quote deadline and time zone'],
     related: 'How to request a quote by NSN', relatedSlug: 'nsn-parts-sourcing'
   }
 ];
@@ -67,13 +67,13 @@ export function renderGuide(page, email) {
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a><span aria-hidden="true">/</span>
         <a href="/federal-supply">Federal supplier profile</a><span aria-hidden="true">/</span>
-        <span aria-current="page">${name}</span>
+        <span aria-current="page">${name.replaceAll('&', '&amp;')}</span>
       </nav>
       <p class="eyebrow">MR.WHEELS · Federal supply</p>
       <h1>${headline}</h1>
       <p class="lead">${intro}</p>
       <div class="actions">
-        <a href="${mail}">Start RFQ email <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="${mail}">Open RFQ Draft <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         <a href="#request">Quote checklist <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
       </div>
     </div>

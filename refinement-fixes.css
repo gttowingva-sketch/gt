@@ -211,3 +211,19 @@ body.mrw-v8 #manufacturer-network .network-logo{grid-column:auto}
 
 
 
+
+/* Keep the procurement labels aligned and preserve the two-line land systems title. */
+@supports (font-size: 1cqi) {
+  #government .service-copy, #land-category .category-body { container-type: inline-size; }
+  #government .service-copy h3 { font-size: min(clamp(16px, 1.12vw, 21px), 6.1cqi); }
+  #land-category h3 { font-size: min(26px, 8.2cqi); }
+  @media (max-width: 760px) {
+    #land-category h3 { font-size: min(23px, 8.2cqi); }
+  }
+  @media (max-width: 540px) {
+    #government .service-copy h3 { font-size: min(20px, 6.1cqi); }
+  }
+  @media (max-width: 520px) {
+    #land-category h3 { font-size: min(28px, 8.2cqi); }
+  }
+}
