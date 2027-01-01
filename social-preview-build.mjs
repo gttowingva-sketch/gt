@@ -16,7 +16,16 @@ if (image.readUInt32BE(16) !== 1200 || image.readUInt32BE(20) !== 630) {
   throw Error('The social preview must be 1200 by 630 pixels.');
 }
 
-const before = await fs.readFile('dist/index.html', 'utf8');
+// Reuse the smooth wordmark curves from the approved December 31 business card.
+// Keep the existing compass, HTML tagline, and 385:36 image box on every page.
+const wordmarkName = 'mr-wheels-wordmark-smooth-v1.svg';
+const previousWordmark = 'assets/embedded-51365051e60843.svg';
+const homeWithOriginalWordmark = await fs.readFile('dist/index.html', 'utf8');
+if (homeWithOriginalWordmark.split(previousWordmark).length - 1 !== 2) {
+  throw Error('Expected one header wordmark and one footer wordmark.');
+}
+await fs.copyFile(`revision-assets/${wordmarkName}`, `dist/assets/${wordmarkName}`);
+const before = homeWithOriginalWordmark.replaceAll(previousWordmark, `assets/${wordmarkName}`);
 const head = before.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0];
 if (!head) throw Error('The built page has no head element.');
 
